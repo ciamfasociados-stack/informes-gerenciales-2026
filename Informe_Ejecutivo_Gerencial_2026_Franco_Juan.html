@@ -1,0 +1,2963 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>INFORME EJECUTIVO GERENCIAL - EVALUACIÓN FINANCIERA Y TRIBUTARIA 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Superficies Charter */
+      --background: #f4f6f9;
+      --surface-container-low: #ffffff;
+      --surface-container: #eaeff5;
+      --surface-container-high: #dde4ee;
+
+      /* Marca y Texto */
+      --primary: #14213d;
+      --on-primary: #f8fafc;
+      --navy-muted: #1e3157;
+      --navy-soft: #cbd5e1;
+      --primary-container: #e2e8f0;
+      --on-primary-container: #14213d;
+      --secondary: #334155;
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+      --outline: #b08d57;
+      --banner-accent: #e5c687;
+      --tertiary: #8a6a35;
+      --outline-variant: #cbd5e1;
+      --focus: #1d4ed8;
+
+      /* Reglas y Sombras */
+      --navy-rule: 2px solid var(--primary);
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+
+      /* Semánticos y Estados */
+      --positive: #15803d;
+      --positive-bg: #dcfce7;
+      --positive-border: #86efac;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --warning-border: #fcd34d;
+      --error: #9b2c2c;
+      --error-bg: #fee2e2;
+      --error-border: #fca5a5;
+      --info-bg: #e2e8f0;
+      --info-border: #94a3b8;
+
+      /* Series de Gráficos */
+      --data-1: #14213d;
+      --data-2: #3b6ea5;
+      --data-3: #15803d;
+      --data-4: #b45309;
+      --data-context: #94a3b8;
+
+      /* Tipografía y Escala Fluida */
+      --font-headline: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --display-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
+      --headline-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.4rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 0.975rem);
+      --label-size: 0.75rem;
+
+      /* Radios y Espaciado */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3rem;
+
+      /* Transiciones */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Bloque 1: Encabezado Institucional */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-lg) var(--space-lg) var(--space-xl);
+    }
+
+    .title-band-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .issuer-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--navy-muted);
+    }
+
+    .issuer-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      color: var(--banner-accent);
+      text-transform: uppercase;
+      line-height: 1.45;
+    }
+
+    .period-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--navy-muted);
+      color: var(--on-primary);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .period-pill svg {
+      width: 14px;
+      height: 14px;
+      color: var(--banner-accent);
+      flex-shrink: 0;
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-primary);
+    }
+
+    .client-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+
+    .meta-box {
+      background-color: var(--navy-muted);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .meta-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--banner-accent);
+      font-weight: 600;
+    }
+
+    .meta-value {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-primary);
+      line-height: 1.35;
+    }
+
+    .meta-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--navy-soft);
+      line-height: 1.4;
+    }
+
+    /* Contenedor Principal */
+    .page-grid {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Encabezados de Sección */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm) var(--space-md);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) 0 var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-head-titles {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--tertiary);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    /* Badges Semánticos */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      line-height: 1.35;
+    }
+
+    .badge-positive {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive-border);
+    }
+
+    .badge-warning {
+      background-color: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .badge-error {
+      background-color: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+
+    .badge-navy {
+      background-color: var(--primary-container);
+      color: var(--primary);
+      border-color: var(--outline-variant);
+    }
+
+    .badge-brass {
+      background-color: var(--surface-container-low);
+      color: var(--tertiary);
+      border-color: var(--outline);
+    }
+
+    /* Bloque 2: Tablero de KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card-wrap {
+      container-type: inline-size;
+    }
+
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--leaf-shadow);
+      padding: var(--space-md);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .figure-card.is-navy {
+      border-top-color: var(--primary);
+    }
+
+    .figure-card.is-positive {
+      border-top-color: var(--positive);
+    }
+
+    .figure-card.is-warning {
+      border-top-color: var(--warning);
+    }
+
+    .figure-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      line-height: 1.3;
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.7rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--primary);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .figure-meta {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+      border-top: var(--hairline);
+      padding-top: var(--space-xs);
+    }
+
+    @container (max-width: 220px) {
+      .figure-top {
+        flex-direction: column;
+      }
+    }
+
+    /* Bloque 3: Módulo de Pestañas */
+    .tabs-shell {
+      display: grid;
+      gap: 0;
+    }
+
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-bottom: none;
+      border-radius: var(--rounded-lg) var(--rounded-lg) 0 0;
+      padding: var(--space-sm) var(--space-sm) 0;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid transparent;
+      border-bottom: 3px solid transparent;
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--outline-variant);
+      border-bottom: 3px solid var(--outline);
+    }
+
+    .tab-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .tab-panel {
+      display: none;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      box-shadow: var(--leaf-shadow);
+      padding: var(--space-lg);
+      gap: var(--space-lg);
+    }
+
+    .tab-panel.is-active {
+      display: grid;
+    }
+
+    /* Controles de Pestaña */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .field-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .select-input {
+      min-height: 44px;
+      padding: 0 var(--space-lg) 0 var(--space-sm);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Grillas de Paneles */
+    .panel-grid-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .panel-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .mini-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .card-panel.is-tinted {
+      background-color: var(--surface-container);
+    }
+
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xs);
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Contenedores de Chart.js */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      height: 300px;
+    }
+
+    .chart-box.is-compact {
+      min-height: 250px;
+      height: 250px;
+    }
+
+    .chart-box.is-tall {
+      min-height: 360px;
+      height: 360px;
+    }
+
+    /* Banners de Alerta */
+    .alert-banner {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--info-border);
+      background-color: var(--info-bg);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .alert-banner svg {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .alert-banner.is-info {
+      background-color: var(--info-bg);
+      border-color: var(--info-border);
+      color: var(--primary);
+    }
+
+    .alert-banner.is-warning {
+      background-color: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--on-surface);
+    }
+
+    .alert-banner.is-warning svg {
+      color: var(--warning);
+    }
+
+    .alert-banner.is-critical {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      border-left: 4px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    .alert-banner.is-critical svg {
+      color: var(--error);
+    }
+
+    /* Tablas Ejecutivas */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    thead th {
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: var(--navy-rule);
+      white-space: nowrap;
+    }
+
+    thead th.num,
+    tbody td.num,
+    tfoot td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums lining-nums;
+      white-space: nowrap;
+    }
+
+    th.is-sortable {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    th.is-sortable:hover {
+      background-color: var(--primary-container);
+    }
+
+    .sort-ind {
+      display: inline-block;
+      margin-left: 4px;
+      color: var(--tertiary);
+    }
+
+    tbody td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: middle;
+    }
+
+    tbody tr:hover {
+      background-color: var(--surface-container);
+    }
+
+    tbody tr.is-subtotal {
+      background-color: var(--surface-container);
+      font-weight: 700;
+    }
+
+    tbody tr.is-highlight {
+      background-color: var(--warning-bg);
+      font-weight: 600;
+    }
+
+    tbody td.cascade-row-indent {
+      padding-left: 1.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    tfoot td {
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 0.65rem 0.75rem;
+      border-top: var(--brass-rule);
+    }
+
+    .val-pos {
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .val-warn {
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    .val-err {
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    .col-hidden {
+      display: none;
+    }
+
+    /* Barras Proporcionales Inline */
+    .bar-cell {
+      display: grid;
+      gap: 4px;
+      min-width: 110px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 7px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background-color: var(--data-1);
+      border-radius: var(--rounded);
+    }
+
+    .bar-fill.is-warning {
+      background-color: var(--data-4);
+    }
+
+    /* Divisores de Subsección */
+    .subsection-divider {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .subsection-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    /* Lista de Métricas Compactas */
+    .summary-list {
+      display: grid;
+      gap: var(--space-xs);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      border-bottom: var(--hairline);
+      font-size: 0.85rem;
+    }
+
+    .summary-list li:last-child {
+      border-bottom: none;
+    }
+
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-weight: 600;
+    }
+
+    /* Acordeón de Plan de Acción */
+    .accordion-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .accordion-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .accordion-item {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .accordion-trigger:hover {
+      background-color: var(--surface-container);
+    }
+
+    .accordion-head-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .accordion-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary);
+      background-color: var(--primary);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+
+    .accordion-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+
+    .accordion-item.is-open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: var(--hairline);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .accordion-item.is-open .accordion-body {
+      display: block;
+    }
+
+    .accordion-body p {
+      margin: var(--space-sm) 0 0;
+      max-width: 85ch;
+    }
+
+    /* Bloque 4: Pie de Página */
+    .report-footer {
+      max-width: 1320px;
+      margin: var(--space-lg) auto var(--space-xl);
+      padding: var(--space-md) var(--space-lg) 0;
+      border-top: var(--brass-rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsividad */
+    @media (max-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .mini-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .client-meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .panel-grid-asymmetric,
+      .panel-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-md);
+      }
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .kpi-grid,
+      .mini-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .tab-panel {
+        padding: var(--space-md);
+      }
+      .tab-btn {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- BLOQUE 1: ENCABEZADO INSTITUCIONAL -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="issuer-strip">
+        <div class="issuer-badge">
+          CONSULTORIA TRIBUTARIA, CONTABLE &amp; ADUANERA S. A. TRIADCONSA &middot; Servicios Profesionales Contables, Financiero, Económico y Tributario &middot; Suscrito por: Econ. Francisco Moscoso
+        </div>
+        <div class="period-pill">
+          <i data-lucide="calendar-range" aria-hidden="true"></i>
+          <span>Ejercicio Fiscal 2026 &middot; Corte Ene–Oct 2026</span>
+        </div>
+      </div>
+
+      <h1>INFORME EJECUTIVO GERENCIAL - EVALUACIÓN FINANCIERA Y TRIBUTARIA 2026</h1>
+
+      <div class="client-meta-grid">
+        <div class="meta-box">
+          <span class="meta-label">Sujeto de Análisis / Contribuyente</span>
+          <span class="meta-value">FRANCO CARVAJAL JUAN MODESTO</span>
+          <span class="meta-sub">RUC: 0906187521001 &middot; Persona Natural bajo Régimen Tributario General</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Actividad Económica Principal</span>
+          <span class="meta-value">Comercialización al por mayor de repuestos y partes automotrices</span>
+          <span class="meta-sub">Neumáticos (llantas), cámaras de aire (tubos), bujías, baterías, equipo de iluminación, herramientas, partes y piezas eléctricas.</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Período Evaluado &amp; Fuentes</span>
+          <span class="meta-value">Corte real enero–octubre 2026 (Comparativo cierre 2025)</span>
+          <span class="meta-sub">Fuentes: ER 2026, Impto. 2026, Impto. 2026 (2), VTS, JUAN FRANCO IVA 2026.xlsx (IMPORTACIONES), ACT, Prest, ESF 2026, Mov. Bco y ER 2025.</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- BLOQUE 2: TABLERO EJECUTIVO DE KPIs -->
+    <section aria-labelledby="kpi-section-title">
+      <div class="section-head">
+        <div class="section-head-titles">
+          <span class="section-kicker">INDICADORES CLAVE DE DESEMPEÑO &amp; SITUACIÓN FISCAL</span>
+          <h2 id="kpi-section-title">Tablero Ejecutivo de Resultados (Ene–Oct 2026)</h2>
+        </div>
+        <span class="badge badge-positive">
+          Utilidad Contable Ene–Oct 2026: +$28,323.27 (+31.58%) vs. Cierre 2025
+        </span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card-wrap">
+          <article class="figure-card is-navy">
+            <div class="figure-top">
+              <span class="figure-label">1. Ventas Netas Totales</span>
+              <span class="badge badge-navy">100.00% s/ vtas</span>
+            </div>
+            <div class="figure-value">$738,464.21</div>
+            <div class="figure-meta">Promedio mensual $73,846.42 &middot; 99.97% tarifa 15% &middot; Retenciones $12,469.39</div>
+          </article>
+        </div>
+
+        <div class="kpi-card-wrap">
+          <article class="figure-card is-navy">
+            <div class="figure-top">
+              <span class="figure-label">2. Costo de Mercadería Vendida</span>
+              <span class="badge badge-navy">70.00% s/ vtas</span>
+            </div>
+            <div class="figure-value">$516,924.95</div>
+            <div class="figure-meta">Inv. Inicial $70,347.58 + Compras $552,737.60 &minus; Inv. Final $106,160.23</div>
+          </article>
+        </div>
+
+        <div class="kpi-card-wrap">
+          <article class="figure-card is-positive">
+            <div class="figure-top">
+              <span class="figure-label">3. Utilidad Bruta en Ventas</span>
+              <span class="badge badge-positive">30.00% margen</span>
+            </div>
+            <div class="figure-value">$221,539.26</div>
+            <div class="figure-meta">Utilidad s/ inversión (C + y) / Vtn: 42.86% ($221,539.26 / $516,924.95)</div>
+          </article>
+        </div>
+
+        <div class="kpi-card-wrap">
+          <article class="figure-card">
+            <div class="figure-top">
+              <span class="figure-label">4. Gastos Operacionales</span>
+              <span class="badge badge-brass">14.02% s/ vtas</span>
+            </div>
+            <div class="figure-value">$103,537.23</div>
+            <div class="figure-meta">Directos facturados $77,663.20 + Intereses, seguros, ISD y depreciación</div>
+          </article>
+        </div>
+
+        <div class="kpi-card-wrap">
+          <article class="figure-card is-warning">
+            <div class="figure-top">
+              <span class="figure-label">5. Impuesto a la Renta Causado</span>
+              <span class="badge badge-warning">Tramo 35% real</span>
+            </div>
+            <div class="figure-value">$23,115.26</div>
+            <div class="figure-meta">Impto. 2026 (base $105,794.03) vs. ER 2026 $21,959.71 (&minus;$1,155.55) &middot; Saldo: $8,129.45</div>
+          </article>
+        </div>
+
+        <div class="kpi-card-wrap">
+          <article class="figure-card is-warning">
+            <div class="figure-top">
+              <span class="figure-label">6. Pasivos Financieros Bancarios</span>
+              <span class="badge badge-warning">8 obligaciones</span>
+            </div>
+            <div class="figure-value">$126,823.41</div>
+            <div class="figure-meta">100% en Pasivo Corriente (ESF 2026) &middot; Costo financiero ER: $11,445.79</div>
+          </article>
+        </div>
+
+        <div class="kpi-card-wrap">
+          <article class="figure-card is-positive">
+            <div class="figure-top">
+              <span class="figure-label">7. Utilidad Neta Contable</span>
+              <span class="badge badge-positive">15.98% s/ vtas</span>
+            </div>
+            <div class="figure-value">$118,002.03</div>
+            <div class="figure-meta">22.83% s/ costo ventas &middot; Utilidad líquida ER 2026: $96,042.32 (13.01%)</div>
+          </article>
+        </div>
+
+        <div class="kpi-card-wrap">
+          <article class="figure-card is-positive">
+            <div class="figure-top">
+              <span class="figure-label">8. Rotación del Inventario</span>
+              <span class="badge badge-positive">5.86 veces</span>
+            </div>
+            <div class="figure-value">5.86x</div>
+            <div class="figure-meta">Inv. promedio $88,253.90 &middot; Inv. final est. $106,160.23 (+50.91% vs. inicial)</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 3: MÓDULO DE 4 PESTAÑAS INTERACTIVAS -->
+    <section class="tabs-shell" aria-label="Análisis detallado por módulos">
+      <div class="tablist" role="tablist" aria-label="Módulos del Informe">
+        <button class="tab-btn" role="tab" id="tab-btn-ventas" aria-selected="true" aria-controls="panel-ventas" onclick="switchTab('ventas')">
+          <i data-lucide="bar-chart-3" aria-hidden="true"></i>
+          <span>1. Ventas y Compras Mensuales</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-conciliacion" aria-selected="false" aria-controls="panel-conciliacion" onclick="switchTab('conciliacion')">
+          <i data-lucide="calculator" aria-hidden="true"></i>
+          <span>2. Conciliación Tributaria y Renta</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-pasivos" aria-selected="false" aria-controls="panel-pasivos" onclick="switchTab('pasivos')">
+          <i data-lucide="landmark" aria-hidden="true"></i>
+          <span>3. Endeudamiento y Pasivos</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-auditoria" aria-selected="false" aria-controls="panel-auditoria" onclick="switchTab('auditoria')">
+          <i data-lucide="shield-alert" aria-hidden="true"></i>
+          <span>4. Alertas de Auditoría &amp; Balance</span>
+        </button>
+      </div>
+
+      <!-- PESTAÑA 1: VENTAS Y COMPRAS MENSUALES -->
+      <div class="tab-panel is-active" role="tabpanel" id="panel-ventas" aria-labelledby="tab-btn-ventas">
+        <div class="controls-row">
+          <div class="control-group">
+            <div class="field-wrap">
+              <span class="field-label">Tipo de Gráfico Mensual</span>
+              <div class="control-group">
+                <button type="button" id="btn-sales-stacked" class="btn is-active" onclick="setSalesChartMode('stacked')">Barras Apiladas (Desglose de Ventas)</button>
+                <button type="button" id="btn-sales-line" class="btn" onclick="setSalesChartMode('line')">Línea Total Ventas &amp; Retenciones</button>
+              </div>
+            </div>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label" for="sales-month-filter">Destacar Mes</label>
+            <select id="sales-month-filter" class="select-input" onchange="onSalesMonthChange(this.value)">
+              <option value="all">Todos los meses (Ene–Oct 2026)</option>
+              <option value="Enero">Enero</option>
+              <option value="Febrero">Febrero</option>
+              <option value="Marzo">Marzo</option>
+              <option value="Abril">Abril</option>
+              <option value="Mayo">Mayo</option>
+              <option value="Junio">Junio</option>
+              <option value="Julio">Julio</option>
+              <option value="Agosto">Agosto (Pico)</option>
+              <option value="Septiembre">Septiembre</option>
+              <option value="Octubre">Octubre</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel-grid-asymmetric">
+          <div class="card-panel">
+            <div class="card-title-row">
+              <h3 class="card-title">Comportamiento Mensual de Ventas Netas y Retenciones</h3>
+              <span class="badge badge-navy">Fuente: VTS / Impto. 2026</span>
+            </div>
+            <p class="card-subtitle">Facturación neta acumulada de $738,464.21 (promedio $73,846.42/mes) y retenciones de $12,469.39.</p>
+            <div class="chart-box">
+              <canvas id="chart-sales-monthly"></canvas>
+            </div>
+          </div>
+
+          <div class="card-panel is-tinted">
+            <div class="card-title-row">
+              <h3 class="card-title">Distribución del Ingreso Operacional (ER 2026)</h3>
+              <span class="badge badge-brass">$738,464.21</span>
+            </div>
+            <div class="chart-box is-compact">
+              <canvas id="chart-sales-mix"></canvas>
+            </div>
+            <div class="alert-banner is-info">
+              <i data-lucide="info" aria-hidden="true"></i>
+              <div>
+                <strong>Factor de Proporcionalidad IVA (Art. 66 LRTI / Art. 157 RALRTI):</strong> Solo enero ($45.00 tarifa 0%; factor <strong>0.99928</strong>) y agosto ($200.20 tarifa 0%; factor <strong>0.99781</strong>) generaron proporcionalidad; los restantes 8 meses mantuvieron factor <strong>1.0000</strong>. El IVA no acreditable enviado al gasto totalizó <strong>$24.56</strong> ($3.99 en enero y $20.57 en agosto).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="table-sales">
+            <thead>
+              <tr>
+                <th class="is-sortable" onclick="sortSalesTable('index')">Mes (2026) <span class="sort-ind" id="sort-ind-index">↕</span></th>
+                <th class="num is-sortable" onclick="sortSalesTable('local15')">Ventas 15% Locales <span class="sort-ind" id="sort-ind-local15">↕</span></th>
+                <th class="num is-sortable" onclick="sortSalesTable('imp15')">Ventas 15% Importados <span class="sort-ind" id="sort-ind-imp15">↕</span></th>
+                <th class="num is-sortable" onclick="sortSalesTable('tarifa0')">Ventas Tarifa 0% <span class="sort-ind" id="sort-ind-tarifa0">↕</span></th>
+                <th class="num is-sortable" onclick="sortSalesTable('total')">Total Ventas Netas <span class="sort-ind" id="sort-ind-total">↕</span></th>
+                <th class="num is-sortable" onclick="sortSalesTable('ret')">Retenciones Fuente <span class="sort-ind" id="sort-ind-ret">↕</span></th>
+                <th class="num">Factor IVA</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-sales"></tbody>
+            <tfoot>
+              <tr>
+                <td>TOTAL ACUMULADO (10 MESES)</td>
+                <td class="num">$701,847.84</td>
+                <td class="num">$36,371.17</td>
+                <td class="num">$245.20</td>
+                <td class="num">$738,464.21</td>
+                <td class="num">$12,469.39</td>
+                <td class="num">IVA gasto: $24.56</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- Subsección Abastecimiento y Gastos -->
+        <div class="subsection-divider">
+          <h3 class="subsection-title">Abastecimiento de Inventario, Importaciones y Gastos Operacionales</h3>
+
+          <div class="panel-grid-2">
+            <div class="card-panel">
+              <div class="card-title-row">
+                <h4 class="card-title">9 Declaraciones Aduaneras de Importación (2026)</h4>
+                <span class="badge badge-navy">$93,398.00 Base</span>
+              </div>
+              <p class="card-subtitle">Base imponible + IVA pagado en aduana ($14,009.70). Diferencia de $0.02 frente a Impto. 2026 ($93,397.98) por redondeo decimal aduanero.</p>
+              <div class="chart-box">
+                <canvas id="chart-imports"></canvas>
+              </div>
+              <ul class="summary-list">
+                <li><span>Inventario Inicial de Mercadería</span><span class="mono-num">$70,347.58</span></li>
+                <li><span>(+) Compras Netas Locales ($433,858.02 grav. 5–15% / $25,481.60 tar. 0%)</span><span class="mono-num">$459,339.62</span></li>
+                <li><span>(+) Importaciones Directas (Impto. 2026)</span><span class="mono-num">$93,397.98</span></li>
+                <li><span>(=) Mercadería Disponible para la Venta</span><span class="mono-num">$623,085.18</span></li>
+                <li><span>(&minus;) Inventario Final Estimado (+50.91% vs. inicial)</span><span class="mono-num val-pos">$106,160.23</span></li>
+              </ul>
+            </div>
+
+            <div class="card-panel is-tinted">
+              <div class="card-title-row">
+                <h4 class="card-title">Top 5 Rubros de Gasto Operacional (ER 2026)</h4>
+                <span class="badge badge-brass">$103,537.23 Total</span>
+              </div>
+              <p class="card-subtitle">Concentran el 62.38% del gasto total. Gastos facturados directos ($77,663.20): 60.87% gravados (5%–15%) y 39.13% tarifa 0%.</p>
+              <div class="chart-box is-compact">
+                <canvas id="chart-expenses-top5"></canvas>
+              </div>
+              <ul class="summary-list">
+                <li><span>Gastos Facturados Gravados (tarifas 5%, 8% y 15%)</span><span class="mono-num">$47,274.46 (60.87%)</span></li>
+                <li><span>Gastos Facturados Tarifa 0% (bodega, carga, aduana, médicos)</span><span class="mono-num">$30,388.74 (39.13%)</span></li>
+                <li><span>Otros Cargos ER (Intereses $11,445.79, ISD $5,796.96, Deprec. $7,555.81, Seguros $2,129.53, IVA $24.56)</span><span class="mono-num">Total ER: $103,537.23</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel-grid-2">
+            <div class="card-panel">
+              <div class="card-title-row">
+                <h4 class="card-title">Detalle Cronológico de Importaciones (IVA 2026)</h4>
+                <span class="badge badge-navy">Aranceles: $0.00</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Mes</th>
+                      <th>Fecha</th>
+                      <th>Liquidación / DAI</th>
+                      <th class="num">Base Imp.</th>
+                      <th class="num">IVA Aduana</th>
+                      <th class="num">Total Liq.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Marzo</td><td>12/03/2026</td><td>LIQ. 51031846</td><td class="num">$13,630.93</td><td class="num">$2,044.64</td><td class="num">$15,675.57</td></tr>
+                    <tr><td>Marzo</td><td>26/03/2026</td><td>LIQ. 51126163</td><td class="num">$15,645.93</td><td class="num">$2,346.89</td><td class="num">$17,992.82</td></tr>
+                    <tr><td>Mayo</td><td>22/05/2026</td><td>LIQ. 51442558</td><td class="num">$4,560.80</td><td class="num">$684.12</td><td class="num">$5,244.92</td></tr>
+                    <tr><td>Mayo</td><td>29/05/2026</td><td>LIQ. 51485524</td><td class="num">$13,192.93</td><td class="num">$1,978.94</td><td class="num">$15,171.87</td></tr>
+                    <tr><td>Julio</td><td>20/07/2026</td><td>LIQ. 51752058</td><td class="num">$14,891.53</td><td class="num">$2,233.73</td><td class="num">$17,125.26</td></tr>
+                    <tr><td>Agosto</td><td>11/08/2026</td><td>LIQ. 51871250</td><td class="num">$5,090.40</td><td class="num">$763.56</td><td class="num">$5,853.96</td></tr>
+                    <tr><td>Septiembre</td><td>28/09/2026</td><td>DAI. 028-2026-10-01803394</td><td class="num">$11,468.60</td><td class="num">$1,720.29</td><td class="num">$13,188.89</td></tr>
+                    <tr><td>Octubre</td><td>26/10/2026</td><td>LIQ. 52290508</td><td class="num">$6,048.20</td><td class="num">$907.23</td><td class="num">$6,955.43</td></tr>
+                    <tr><td>Octubre</td><td>29/10/2026</td><td>LIQ. 52313550</td><td class="num">$8,868.67</td><td class="num">$1,330.30</td><td class="num">$10,198.97</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="3">TOTAL (9 Declaraciones Aduaneras)</td>
+                      <td class="num">$93,398.00</td>
+                      <td class="num">$14,009.70</td>
+                      <td class="num">$107,407.70</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+            <div class="card-panel">
+              <div class="card-title-row">
+                <h4 class="card-title">Desglose Completo de Gastos Operacionales (ER 2026)</h4>
+                <span class="badge badge-brass">17 Rubros &middot; 14.02% s/ Vtas</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Rubro de Gasto Operacional</th>
+                      <th class="num">Valor (USD)</th>
+                      <th class="num">% s/ Ventas</th>
+                      <th class="num">% s/ Gasto</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Pagos por Servicios</td><td class="num">$15,919.37</td><td class="num">2.16%</td><td class="num">15.38%</td></tr>
+                    <tr><td>Gastos de Viaje</td><td class="num">$14,239.97</td><td class="num">1.93%</td><td class="num">13.75%</td></tr>
+                    <tr><td>Mantenimiento y Reparaciones</td><td class="num">$11,696.94</td><td class="num">1.58%</td><td class="num">11.30%</td></tr>
+                    <tr><td>Intereses Financieros</td><td class="num">$11,445.79</td><td class="num">1.55%</td><td class="num">11.05%</td></tr>
+                    <tr><td>Comisiones (incl. gestión trib./aduanera)</td><td class="num">$11,284.27</td><td class="num">1.53%</td><td class="num">10.90%</td></tr>
+                    <tr><td>Gasto por Depreciación</td><td class="num">$7,555.81</td><td class="num">1.02%</td><td class="num">7.30%</td></tr>
+                    <tr><td>Honorarios Profesionales y Dietas</td><td class="num">$5,851.20</td><td class="num">0.79%</td><td class="num">5.65%</td></tr>
+                    <tr><td>Gastos por ISD</td><td class="num">$5,796.96</td><td class="num">0.79%</td><td class="num">5.60%</td></tr>
+                    <tr><td>Arrendamiento Operativo</td><td class="num">$4,100.00</td><td class="num">0.56%</td><td class="num">3.96%</td></tr>
+                    <tr><td>Suministros y Materiales</td><td class="num">$3,769.20</td><td class="num">0.51%</td><td class="num">3.64%</td></tr>
+                    <tr><td>Combustibles</td><td class="num">$3,750.13</td><td class="num">0.51%</td><td class="num">3.62%</td></tr>
+                    <tr><td>Comisiones Bancarias</td><td class="num">$2,315.07</td><td class="num">0.31%</td><td class="num">2.24%</td></tr>
+                    <tr><td>Seguros y Reaseguros</td><td class="num">$2,129.53</td><td class="num">0.29%</td><td class="num">2.06%</td></tr>
+                    <tr><td>Gastos de Gestión</td><td class="num">$1,922.71</td><td class="num">0.26%</td><td class="num">1.86%</td></tr>
+                    <tr><td>Transporte</td><td class="num">$1,185.93</td><td class="num">0.16%</td><td class="num">1.15%</td></tr>
+                    <tr><td>Servicios Básicos</td><td class="num">$549.79</td><td class="num">0.07%</td><td class="num">0.53%</td></tr>
+                    <tr><td>IVA al Gasto</td><td class="num">$24.56</td><td class="num">0.00%</td><td class="num">0.02%</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td>TOTAL GASTOS OPERACIONALES</td>
+                      <td class="num">$103,537.23</td>
+                      <td class="num">14.02%</td>
+                      <td class="num">100.00%</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 2: CONCILIACIÓN TRIBUTARIA Y RENTA -->
+      <div class="tab-panel" role="tabpanel" id="panel-conciliacion" aria-labelledby="tab-btn-conciliacion">
+        <div class="controls-row">
+          <div class="field-wrap">
+            <span class="field-label">Escenario de Liquidación 2026</span>
+            <div class="control-group">
+              <button type="button" id="btn-conc-both" class="btn is-active" onclick="setConcScenario('both')">Comparativa Completa</button>
+              <button type="button" id="btn-conc-impto" class="btn" onclick="setConcScenario('impto')">Solo Liquidación Real (Impto. 2026)</button>
+              <button type="button" id="btn-conc-er" class="btn" onclick="setConcScenario('er')">Solo Registro Contable (ER 2026)</button>
+            </div>
+          </div>
+          <span class="badge badge-warning">Diferencia IR Causado: $1,155.55 &middot; Saldo Neto: $120.09</span>
+        </div>
+
+        <div class="panel-grid-asymmetric">
+          <div class="table-wrap">
+            <table id="table-conc-2026">
+              <thead>
+                <tr>
+                  <th>Concepto de Conciliación Tributaria 2026</th>
+                  <th class="num col-er">ER 2026 (USD)</th>
+                  <th class="num col-impto">Impto. 2026 (USD)</th>
+                  <th class="col-diff">Observación Técnica</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-subtotal">
+                  <td>Resultado Contable del Ejercicio</td>
+                  <td class="num col-er">$118,002.03</td>
+                  <td class="num col-impto">$118,002.03</td>
+                  <td class="col-diff">Cifra idéntica en ambas hojas</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">(&minus;) 15% Participación Trabajadores</td>
+                  <td class="num col-er">$0.00</td>
+                  <td class="num col-impto">$0.00</td>
+                  <td class="col-diff">No aplica (Persona Natural sin cargas)</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">(&minus;) Exoneración Tercera Edad (Fracción Básica 2026)</td>
+                  <td class="num col-er">-$12,208.00</td>
+                  <td class="num col-impto">-$12,208.00</td>
+                  <td class="col-diff">Conforme Art. 9 num. 12 LRTI</td>
+                </tr>
+                <tr class="is-subtotal">
+                  <td>(=) Base Imponible Gravada</td>
+                  <td class="num col-er">$105,794.03</td>
+                  <td class="num col-impto">$105,794.03</td>
+                  <td class="col-diff">Cifra idéntica en ambas hojas</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">Tramo Aplicado de Tabla IR 2026</td>
+                  <td class="num col-er val-warn">$62,005–$82,679 (30%)</td>
+                  <td class="num col-impto val-pos">$82,679–$109,956 (35%)</td>
+                  <td class="col-diff val-warn">Error de tramo en ER 2026</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">Impuesto sobre Fracción Básica</td>
+                  <td class="num col-er">$8,823.00</td>
+                  <td class="num col-impto">$15,025.00</td>
+                  <td class="col-diff">Diferencia de -$6,202.00 en ER 2026</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">Impuesto sobre Fracción Excedente</td>
+                  <td class="num col-er">$13,136.71 (30%)</td>
+                  <td class="num col-impto">$8,090.26 (35%)</td>
+                  <td class="col-diff">Excedente real sobre $82,679 es $23,115.03</td>
+                </tr>
+                <tr class="is-highlight">
+                  <td>(=) IMPUESTO A LA RENTA CAUSADO</td>
+                  <td class="num col-er val-warn">$21,959.71</td>
+                  <td class="num col-impto">$23,115.26</td>
+                  <td class="col-diff val-warn">Subestimación de $1,155.55 en ER 2026</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">(&minus;) Rebaja por Gastos Personales (0 cargas)</td>
+                  <td class="num col-er val-warn">$0.00</td>
+                  <td class="num col-impto val-pos">-$1,035.47</td>
+                  <td class="col-diff">Omitida en ER 2026 (máx. 18% s/ $5,752.60)</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">(&minus;) Retenciones en la Fuente del Ejercicio</td>
+                  <td class="num col-er">-$12,469.39</td>
+                  <td class="num col-impto">-$12,469.39</td>
+                  <td class="col-diff">Acumulado Ene–Oct 2026</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">(&minus;) Crédito Tributario Año 2024</td>
+                  <td class="num col-er">-$1,480.95</td>
+                  <td class="num col-impto">-$1,480.95</td>
+                  <td class="col-diff">Saldo a favor arrastrado de 2025</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>(=) SALDO DE IMPUESTO A PAGAR</td>
+                  <td class="num col-er">$8,009.36</td>
+                  <td class="num col-impto">$8,129.45</td>
+                  <td class="col-diff">Diferencia neta de $120.09</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="card-panel is-tinted">
+            <div class="card-title-row">
+              <h3 class="card-title">Cascada Fiscal 2026 (Waterfall)</h3>
+              <span class="badge badge-navy" id="waterfall-badge">Impto. 2026 (Real)</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="chart-waterfall-2026"></canvas>
+            </div>
+            <div class="alert-banner is-warning">
+              <i data-lucide="alert-triangle" aria-hidden="true"></i>
+              <div>
+                <strong>Hallazgo Técnico de Liquidación:</strong> Con base imponible de <strong>$105,794.03</strong>, aplica el tramo de <strong>$82,679.00 a $109,956.00</strong> (impuesto básico $15,025.00 + 35% sobre excedente), generando <strong>$23,115.26</strong> en Impto. 2026. ER 2026 aplicó erróneamente el 30% ($21,959.71) y omitió la rebaja de gastos personales de <strong>$1,035.47</strong> (0 cargas, Art. 10 num. 16 LRTI).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subsección Comparativa Interanual 2025 vs 2026 -->
+        <div class="subsection-divider">
+          <h3 class="subsection-title">Comparativo Interanual de Impuesto a la Renta: Cierre 2025 vs. Corte Oct 2026</h3>
+
+          <div class="mini-kpi-grid">
+            <article class="figure-card is-positive">
+              <div class="figure-top">
+                <span class="figure-label">Resultado Contable</span>
+                <span class="badge badge-positive">+31.58%</span>
+              </div>
+              <div class="figure-value">$118,002.03</div>
+              <div class="figure-meta">2025: $89,678.76 &middot; Var: +$28,323.27 en 10 meses</div>
+            </article>
+
+            <article class="figure-card is-navy">
+              <div class="figure-top">
+                <span class="figure-label">Base Imponible Gravada</span>
+                <span class="badge badge-navy">+36.51%</span>
+              </div>
+              <div class="figure-value">$105,794.03</div>
+              <div class="figure-meta">2025: $77,497.43 &middot; Var: +$28,296.60</div>
+            </article>
+
+            <article class="figure-card is-warning">
+              <div class="figure-top">
+                <span class="figure-label">IR Causado (Impto. 2026)</span>
+                <span class="badge badge-warning">+70.31%</span>
+              </div>
+              <div class="figure-value">$23,115.26</div>
+              <div class="figure-meta">2025: $13,572.53 (30%) &middot; Var: +$9,542.73 (salta a 35%)</div>
+            </article>
+
+            <article class="figure-card is-warning">
+              <div class="figure-top">
+                <span class="figure-label">Posición Fiscal Neta</span>
+                <span class="badge badge-warning">+$9,610.40</span>
+              </div>
+              <div class="figure-value">$8,129.45</div>
+              <div class="figure-meta">2025: -$1,480.95 (saldo a favor) &rarr; A pagar 2026</div>
+            </article>
+          </div>
+
+          <div class="panel-grid-2">
+            <div class="card-panel">
+              <div class="card-title-row">
+                <h4 class="card-title">Utilidades, Base Imponible e IR Causado (2025 vs. 2026)</h4>
+              </div>
+              <div class="chart-box">
+                <canvas id="chart-comp-2025-2026"></canvas>
+              </div>
+            </div>
+            <div class="card-panel">
+              <div class="card-title-row">
+                <h4 class="card-title">Liquidación Fiscal Neta y Créditos (2025 vs. 2026)</h4>
+              </div>
+              <div class="chart-box">
+                <canvas id="chart-comp-tax-balance"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Concepto de Conciliación Tributaria (Comparativo Interanual)</th>
+                  <th class="num">Año 2025 (USD)</th>
+                  <th class="num">Año 2026 (USD)</th>
+                  <th class="num">Diferencia (USD)</th>
+                  <th>Observación Técnica</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-subtotal">
+                  <td>Resultado Contable del Ejercicio</td>
+                  <td class="num">$89,678.76</td>
+                  <td class="num">$118,002.03</td>
+                  <td class="num val-pos">+$28,323.27</td>
+                  <td>Crecimiento del +31.58% en 10 meses de 2026 vs. cierre 2025</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">(&minus;) 15% Participación Trabajadores</td>
+                  <td class="num">$0.00</td>
+                  <td class="num">$0.00</td>
+                  <td class="num">$0.00</td>
+                  <td>No aplica para Persona Natural sin cargas laborales</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">(&minus;) Exoneración Tercera Edad (Fracción Básica)</td>
+                  <td class="num">-$12,081.00</td>
+                  <td class="num">-$12,208.00</td>
+                  <td class="num">-$127.00</td>
+                  <td>Actualización anual fracción básica desgravada (Art. 9 num. 12 LRTI)</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">(&minus;) Rendimientos Financieros Exentos</td>
+                  <td class="num">-$100.33</td>
+                  <td class="num">$0.00</td>
+                  <td class="num">+$100.33</td>
+                  <td>Registrados en 2025; sin rendimientos exentos en 2026</td>
+                </tr>
+                <tr class="is-subtotal">
+                  <td>(=) Base Imponible Gravada</td>
+                  <td class="num">$77,497.43</td>
+                  <td class="num">$105,794.03</td>
+                  <td class="num val-pos">+$28,296.60</td>
+                  <td>Incremento del +36.51% en base imponible gravada</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">Tramo Aplicado de Tabla Progresiva IR</td>
+                  <td class="num">$61,359–$81,817 (30%)</td>
+                  <td class="num">$82,679–$109,956 (35%)</td>
+                  <td class="num val-warn">Salto de tramo</td>
+                  <td>Escala al tramo marginal del 35% (ER 2026 consigna 30%)</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">Impuesto sobre Fracción Básica</td>
+                  <td class="num">$8,731.00</td>
+                  <td class="num">$15,025.00</td>
+                  <td class="num val-warn">+$6,294.00</td>
+                  <td>Tramo real 2026 en Impto. 2026 (ER 2026 registra $8,823.00)</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">Impuesto sobre Fracción Excedente</td>
+                  <td class="num">$4,841.53</td>
+                  <td class="num">$8,090.26</td>
+                  <td class="num val-warn">+$3,248.73</td>
+                  <td>30% s/ $16,138.43 (2025) vs. 35% s/ $23,115.03 (2026)</td>
+                </tr>
+                <tr class="is-highlight">
+                  <td>(=) IMPUESTO A LA RENTA CAUSADO</td>
+                  <td class="num">$13,572.53</td>
+                  <td class="num">$23,115.26</td>
+                  <td class="num val-warn">+$9,542.73</td>
+                  <td>Incremento del +70.31% (ER 2026 reporta $21,959.71)</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">(&minus;) Rebaja por Gastos Personales</td>
+                  <td class="num">-$1,111.63</td>
+                  <td class="num">-$1,035.47</td>
+                  <td class="num">+$76.16</td>
+                  <td>Aplicada en 2025 e Impto. 2026 (0 cargas); omitida en ER 2026</td>
+                </tr>
+                <tr>
+                  <td>(=) Impuesto Causado después de Rebaja</td>
+                  <td class="num">$12,460.90</td>
+                  <td class="num">$22,079.79</td>
+                  <td class="num val-warn">+$9,618.89</td>
+                  <td>En ER 2026 figura en $21,959.71 al no descontar rebaja</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">(&minus;) Retenciones en la Fuente del Ejercicio</td>
+                  <td class="num">-$9,841.47</td>
+                  <td class="num">-$12,469.39</td>
+                  <td class="num val-pos">-$2,627.92</td>
+                  <td>Mayor volumen de retenciones acumuladas a oct 2026 (+26.70%)</td>
+                </tr>
+                <tr>
+                  <td class="cascade-row-indent">(&minus;) Crédito Tributario Año Anterior</td>
+                  <td class="num">-$4,100.38</td>
+                  <td class="num">-$1,480.95</td>
+                  <td class="num">+$2,619.43</td>
+                  <td>El saldo a favor cierre 2025 (-$1,480.95) se arrastra a 2026</td>
+                </tr>
+                <tr class="is-highlight">
+                  <td>(=) SALDO DE IMPUESTO A PAGAR / (A FAVOR)</td>
+                  <td class="num val-pos">-$1,480.95</td>
+                  <td class="num val-warn">$8,129.45</td>
+                  <td class="num val-warn">+$9,610.40</td>
+                  <td>Pasa de saldo a favor en 2025 a impuesto por pagar en 2026</td>
+                </tr>
+                <tr class="is-subtotal">
+                  <td>(=) UTILIDAD LÍQUIDA DEL EJERCICIO</td>
+                  <td class="num">$77,217.86</td>
+                  <td class="num">$96,042.32</td>
+                  <td class="num val-pos">+$18,824.46</td>
+                  <td>Crecimiento del +24.38% en utilidad neta (ER 2026 vs. ER 2025)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 3: ENDEUDAMIENTO Y PASIVOS -->
+      <div class="tab-panel" role="tabpanel" id="panel-pasivos" aria-labelledby="tab-btn-pasivos">
+        <div class="controls-row">
+          <div class="control-group">
+            <div class="field-wrap">
+              <label class="field-label" for="debt-bank-filter">Institución Acreedora</label>
+              <select id="debt-bank-filter" class="select-input" onchange="applyDebtFilters()">
+                <option value="all">Todas las instituciones (3)</option>
+                <option value="Banco Pichincha">Banco Pichincha</option>
+                <option value="Banco Bolivariano">Banco Bolivariano</option>
+                <option value="Coop. Policía Nacional">Coop. Policía Nacional</option>
+              </select>
+            </div>
+            <div class="field-wrap">
+              <label class="field-label" for="debt-type-filter">Tipo de Obligación</label>
+              <select id="debt-type-filter" class="select-input" onchange="applyDebtFilters()">
+                <option value="all">Todos los tipos (8 operaciones)</option>
+                <option value="Préstamo">Préstamo Bancario</option>
+                <option value="Microcrédito">Microcrédito</option>
+                <option value="Credimax">Credimax</option>
+                <option value="Tarjeta">Tarjeta de Crédito</option>
+              </select>
+            </div>
+          </div>
+          <span class="badge badge-navy" id="debt-filter-badge">Mostrando 8 de 8 &middot; $126,823.41</span>
+        </div>
+
+        <div class="panel-grid-asymmetric">
+          <div class="card-panel">
+            <div class="card-title-row">
+              <h3 class="card-title">Saldo por Operación Financiera (ESF 2026)</h3>
+              <span class="badge badge-navy">Fuente: Prest / ESF 2026</span>
+            </div>
+            <div class="chart-box is-tall">
+              <canvas id="chart-debt-bars"></canvas>
+            </div>
+          </div>
+
+          <div class="card-panel is-tinted">
+            <div class="card-title-row">
+              <h3 class="card-title">Concentración por Acreedor</h3>
+              <span class="badge badge-brass">$126,823.41 Total</span>
+            </div>
+            <div class="chart-box is-compact">
+              <canvas id="chart-debt-bank"></canvas>
+            </div>
+            <div class="alert-banner is-info">
+              <i data-lucide="info" aria-hidden="true"></i>
+              <div>
+                <strong>Reclasificación NIIF PYMES Sección 4:</strong> La totalidad de $126,823.41 figura en Pasivo Corriente en ESF 2026. Según <em>Prest</em>, el microcrédito de la Cooperativa Policía Nacional (cuotas mensuales de $649.07 en 2026; tasa nom. 18.50% / efec. 20.23%) proyecta <strong>$7,017.90</strong> de saldo de capital al cierre de dic/2026 con vencimiento final en nov/2027. Se debe reclasificar hacia Pasivo No Corriente las porciones mayores a 12 meses.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Institución Financiera / Operación</th>
+                <th>Tipo</th>
+                <th class="num">Saldo ESF 2026</th>
+                <th>Participación (%)</th>
+                <th>Observaciones Técnicas (Prest)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-debt"></tbody>
+            <tfoot id="tfoot-debt"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 4: ALERTAS DE AUDITORÍA & BALANCE -->
+      <div class="tab-panel" role="tabpanel" id="panel-auditoria" aria-labelledby="tab-btn-auditoria">
+        <div class="alert-banner is-critical">
+          <i data-lucide="alert-octagon" aria-hidden="true"></i>
+          <div>
+            <strong>Brecha Crítica de Cuadre en ESF 2026 (&minus;$205,313.07):</strong> El Estado de Situación Financiera presenta saldos parciales en Activos No Corrientes (<strong>$17,552.66</strong>), Pasivos Corrientes Bancarios (<strong>$126,823.41</strong>) y Patrimonio — Utilidad del Ejercicio (<strong>$96,042.32</strong>), mientras que los activos corrientes (bancos en <em>Mov. Bco</em>, cuentas por cobrar, inventario final de <strong>$106,160.23</strong> y créditos tributarios) y cuentas por pagar permanecen en <strong>$0.00</strong>. Sus saldos corrientes no deben emplearse para ratios de liquidez hasta completar la integración contable.
+          </div>
+        </div>
+
+        <div class="panel-grid-asymmetric">
+          <div class="card-panel">
+            <div class="card-title-row">
+              <h3 class="card-title">Conciliación de Activos Fijos y Depreciación (ACT vs. ESF 2026)</h3>
+              <span class="badge badge-warning">Art. 28 num. 6 RALRTI</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Grupo de Activos Fijos</th>
+                    <th class="num">Costo Histórico</th>
+                    <th class="num">Deprec. Acum. Ant.</th>
+                    <th class="num">Gasto Deprec. 2026</th>
+                    <th class="num">Deprec. Acum. 2026</th>
+                    <th class="num">Valor Neto Libros</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Vehículos (Great Wall 5, Kia Sportage, Hyundai Creta)</td>
+                    <td class="num">$44,478.26</td>
+                    <td class="num">$10,000.00</td>
+                    <td class="num">$7,038.41</td>
+                    <td class="num">$17,038.41</td>
+                    <td class="num">$27,439.85</td>
+                  </tr>
+                  <tr>
+                    <td>Muebles y Equipos de Cómputo (incl. Impresora Epson L4360)</td>
+                    <td class="num">$3,407.83</td>
+                    <td class="num">$1,350.00</td>
+                    <td class="num">$233.99</td>
+                    <td class="num">$1,583.99</td>
+                    <td class="num">$1,823.84</td>
+                  </tr>
+                  <tr>
+                    <td>Instalaciones (adquiridas en mayo 2025)</td>
+                    <td class="num">$3,401.06</td>
+                    <td class="num">$198.40</td>
+                    <td class="num">$283.42</td>
+                    <td class="num">$481.82</td>
+                    <td class="num">$2,919.24</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td>TOTAL ACTIVOS FIJOS (ACT) vs. ESF 2026 ($17,552.66)</td>
+                    <td class="num">$51,287.15</td>
+                    <td class="num">$11,548.40</td>
+                    <td class="num">$7,555.81</td>
+                    <td class="num">$19,104.21</td>
+                    <td class="num">$32,182.94</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <div class="alert-banner is-warning">
+              <i data-lucide="alert-triangle" aria-hidden="true"></i>
+              <div>
+                <strong>Hallazgos en ACT y ESF 2026:</strong> En 2026 se adquirieron un Hyundai Creta SU2 placa GTX3704 en feb/2026 ($22,478.26; dep. 20% anual = $3,371.74) y una impresora Epson L4360 en ago/2026 ($307.83; dep. 33.33% = $25.65). La fila de totalización de vehículos en ACT suma solo $22,000.00 omitiendo el Hyundai Creta (aunque su depreciación y valor neto de $27,439.85 sí constan), y ESF 2026 mantiene $17,552.66 sin reflejar altas ($22,786.09) ni depreciación ($7,555.81), generando una subestimación de <strong>$14,630.28</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="card-panel is-tinted">
+            <div class="card-title-row">
+              <h3 class="card-title">Brechas Contables: ESF 2026 vs. Auxiliares</h3>
+              <span class="badge badge-error">Descuadre: -$205,313.07</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="chart-balance-gap"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plan de Acción Gerencial -->
+        <div class="subsection-divider">
+          <div class="accordion-toolbar">
+            <h3 class="subsection-title">Plan de Acción Gerencial y Recomendaciones Estratégicas</h3>
+            <div class="control-group">
+              <button type="button" class="btn" onclick="toggleAllAccordions(true)">Expandir todas</button>
+              <button type="button" class="btn" onclick="toggleAllAccordions(false)">Contraer todas</button>
+            </div>
+          </div>
+
+          <div class="accordion-list" id="recommendations-accordion">
+            <article class="accordion-item is-open" id="acc-1">
+              <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="acc-body-1" onclick="toggleAccordion('acc-1')">
+                <span class="accordion-head-left">
+                  <span class="accordion-num">01</span>
+                  <span>Depuración de Gastos Operacionales y Riesgo de No Deducibilidad (Art. 10 LRTI)</span>
+                  <span class="badge badge-error">Riesgo Fiscal Alto &middot; Recargo 20%</span>
+                </span>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body" id="acc-body-1">
+                <p>En las hojas mensuales y en <em>Resumen</em> se detectan comprobantes en <strong>Gastos de Viaje ($14,239.97)</strong> y <strong>Suministros ($3,769.20)</strong> asociados a consumos personales o familiares (supermercados con víveres, alimentos para mascotas, farmacias, ropa/calzado deportivo y restaurantes de fin de semana en la ciudad de domicilio). Conforme al Art. 10 de la LRTI y al Art. 28 del RALRTI, se recomienda depurar como gastos no deducibles aquellos no vinculados al giro de repuestos automotrices (o trasladarlos a gastos personales cuando corresponda), mitigando glosas y recargos del 20% por parte del SRI.</p>
+              </div>
+            </article>
+
+            <article class="accordion-item" id="acc-2">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-body-2" onclick="toggleAccordion('acc-2')">
+                <span class="accordion-head-left">
+                  <span class="accordion-num">02</span>
+                  <span>Aprovechamiento del Crédito Tributario por ISD Pagado en Importaciones ($5,796.96)</span>
+                  <span class="badge badge-positive">Oportunidad de Ahorro Fiscal Directo</span>
+                </span>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body" id="acc-body-2">
+                <p>El Impuesto a la Salida de Divisas (ISD) registrado como gasto en ER 2026 asciende a <strong>$5,796.96</strong>. Se recomienda validar las subpartidas arancelarias de los repuestos automotrices importados ($93,398.00 en 9 declaraciones aduaneras) frente al listado oficial del Comité de Política Tributaria para aplicar el ISD elegible como crédito tributario directo contra el Impuesto a la Renta causado, generando un ahorro fiscal inmediato en la liquidación anual.</p>
+              </div>
+            </article>
+
+            <article class="accordion-item" id="acc-3">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-body-3" onclick="toggleAccordion('acc-3')">
+                <span class="accordion-head-left">
+                  <span class="accordion-num">03</span>
+                  <span>Planificación Tributaria de Cierre Noviembre–Diciembre 2026 (Límite Tramo 37%)</span>
+                  <span class="badge badge-warning">A $4,161.97 del tramo del 37%</span>
+                </span>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body" id="acc-body-3">
+                <p>En <em>Impto. 2026 (2)</em> se proyectan ventas de $80,000.00 mensuales para noviembre y diciembre ($906,161.41 anuales y $17,517.60 de impuesto a pagar). Dado que la base imponible acumulada a octubre (<strong>$105,794.03</strong>) se encuentra a solo <strong>$4,161.97</strong> del límite superior de $109,956.00 (a partir del cual inicia el tramo marginal del 37%), conviene programar compras de reposición, mantenimientos de flota/bodega y gastos deducibles debidamente soportados en el último bimestre para moderar el salto de tramo.</p>
+              </div>
+            </article>
+
+            <article class="accordion-item" id="acc-4">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-body-4" onclick="toggleAccordion('acc-4')">
+                <span class="accordion-head-left">
+                  <span class="accordion-num">04</span>
+                  <span>Cierre Contable Integral del ESF 2026, Corrección ACT / ER 2026 y NIIF PYMES</span>
+                  <span class="badge badge-error">Prioridad Crítica Contable</span>
+                </span>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body" id="acc-body-4">
+                <p>Ejecutar de inmediato: (a) la conciliación bancaria completa (<em>Mov. Bco</em>); (b) el registro de cuentas por cobrar y cuentas por pagar a proveedores; (c) la incorporación del inventario final estimado (<strong>$106,160.23</strong>); (d) la actualización del activo fijo neto en ESF 2026 desde $17,552.66 hacia <strong>$32,182.94</strong> corrigiendo la fórmula de totalización de vehículos en <em>ACT</em> (inclusión del Hyundai Creta de $22,478.26); (e) la reclasificación de deuda bancaria de largo plazo bajo NIIF para las PYMES Sección 4 (incluyendo $7,017.90 del microcrédito Coop. Policía Nacional con vencimiento nov/2027); y (f) la corrección en <em>ER 2026</em> del tramo del 35% ($23,115.26) y la rebaja de gastos personales ($1,035.47).</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BLOQUE 4: PIE DE PÁGINA -->
+  <footer class="report-footer">
+    <div>CONSULTORIA TRIBUTARIA, CONTABLE &amp; ADUANERA S. A. TRIADCONSA &middot; Suscrito por: Econ. Francisco Moscoso</div>
+    <div>Sujeto de Análisis: FRANCO CARVAJAL JUAN MODESTO (RUC 0906187521001) &middot; Ejercicio Fiscal 2026 (Corte Ene–Oct 2026)</div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // Datos fuente exactos (Informe_Ejecutivo_Evaluacion_Financiera_2026.docx)
+    const salesData = [
+      { index: 0, month: `Enero`, local15: 61027.68, imp15: 1395.02, tarifa0: 45.00, total: 62467.70, ret: 959.42, factor: `0.99928`, isPeak: false },
+      { index: 1, month: `Febrero`, local15: 56516.05, imp15: 709.48, tarifa0: 0.00, total: 57225.53, ret: 719.54, factor: `1.00000`, isPeak: false },
+      { index: 2, month: `Marzo`, local15: 70138.72, imp15: 10245.12, tarifa0: 0.00, total: 80383.84, ret: 1168.02, factor: `1.00000`, isPeak: false },
+      { index: 3, month: `Abril`, local15: 70395.28, imp15: 5580.29, tarifa0: 0.00, total: 75975.57, ret: 1063.88, factor: `1.00000`, isPeak: false },
+      { index: 4, month: `Mayo`, local15: 60241.36, imp15: 1504.34, tarifa0: 0.00, total: 61745.70, ret: 1226.13, factor: `1.00000`, isPeak: false },
+      { index: 5, month: `Junio`, local15: 75387.85, imp15: 5966.51, tarifa0: 0.00, total: 81354.36, ret: 1418.50, factor: `1.00000`, isPeak: false },
+      { index: 6, month: `Julio`, local15: 69613.79, imp15: 1065.07, tarifa0: 0.00, total: 70678.86, ret: 1302.06, factor: `1.00000`, isPeak: false },
+      { index: 7, month: `Agosto`, local15: 89575.01, imp15: 1724.47, tarifa0: 200.20, total: 91499.68, ret: 1789.72, factor: `0.99781`, isPeak: true },
+      { index: 8, month: `Septiembre`, local15: 82129.37, imp15: 2700.80, tarifa0: 0.00, total: 84830.17, ret: 1604.71, factor: `1.00000`, isPeak: false },
+      { index: 9, month: `Octubre`, local15: 66822.73, imp15: 5480.07, tarifa0: 0.00, total: 72302.80, ret: 1217.42, factor: `1.00000`, isPeak: false }
+    ];
+
+    const importsData = [
+      { label: `Mar 12 (51031846)`, base: 13630.93, iva: 2044.64 },
+      { label: `Mar 26 (51126163)`, base: 15645.93, iva: 2346.89 },
+      { label: `May 22 (51442558)`, base: 4560.80, iva: 684.12 },
+      { label: `May 29 (51485524)`, base: 13192.93, iva: 1978.94 },
+      { label: `Jul 20 (51752058)`, base: 14891.53, iva: 2233.73 },
+      { label: `Ago 11 (51871250)`, base: 5090.40, iva: 763.56 },
+      { label: `Sep 28 (DAI 03394)`, base: 11468.60, iva: 1720.29 },
+      { label: `Oct 26 (52290508)`, base: 6048.20, iva: 907.23 },
+      { label: `Oct 29 (52313550)`, base: 8868.67, iva: 1330.30 }
+    ];
+
+    const debtData = [
+      { bank: `Banco Pichincha`, op: `Préstamo #597864200`, type: `Préstamo`, balance: 56597.97, pct: 44.63, note: `Principal obligación financiera del giro` },
+      { bank: `Banco Bolivariano`, op: `Préstamo #399806`, type: `Préstamo`, balance: 28458.89, pct: 22.44, note: `Segunda mayor concentración de deuda` },
+      { bank: `Banco Pichincha`, op: `Préstamo #590764700`, type: `Préstamo`, balance: 17173.59, pct: 13.54, note: `Operación bancaria vigente` },
+      { bank: `Coop. Policía Nacional`, op: `Microcrédito #0300026421`, type: `Microcrédito`, balance: 12346.05, pct: 9.73, note: `Cap. orig. $50,000; tasa nom. 18.50% (efec. 20.23%); vence nov/2027` },
+      { bank: `Banco Bolivariano`, op: `Credimax #352547`, type: `Credimax`, balance: 8966.62, pct: 7.07, note: `Cap. orig. $20,000; tasa nom. 14.00%` },
+      { bank: `Banco Pichincha`, op: `Préstamo #525714400`, type: `Préstamo`, balance: 1224.75, pct: 0.97, note: `Tramo final de amortización` },
+      { bank: `Banco Bolivariano`, op: `Bankard T/C`, type: `Tarjeta`, balance: 1123.01, pct: 0.89, note: `Saldo rotativo tarjeta de crédito` },
+      { bank: `Banco Pichincha`, op: `Mastercard T/C`, type: `Tarjeta`, balance: 932.53, pct: 0.74, note: `Saldo rotativo tarjeta de crédito` }
+    ];
+
+    // Estado de la aplicación
+    const appState = {
+      activeTab: `ventas`,
+      salesChartMode: `stacked`,
+      salesMonthFilter: `all`,
+      salesSortKey: `index`,
+      salesSortAsc: true,
+      concScenario: `both`,
+      debtBankFilter: `all`,
+      debtTypeFilter: `all`,
+      openAccordions: [`acc-1`]
+    };
+
+    const chartInstances = {};
+
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function fmtUSD(val, showPlus) {
+      const num = Number(val) || 0;
+      const absStr = Math.abs(num).toLocaleString(`en-US`, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (num < 0) return `-$${absStr}`;
+      if (showPlus && num > 0) return `+$${absStr}`;
+      return `$${absStr}`;
+    }
+
+    function destroyChart(id) {
+      if (chartInstances[id]) {
+        chartInstances[id].destroy();
+        delete chartInstances[id];
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            activeTab: appState.activeTab,
+            salesChartMode: appState.salesChartMode,
+            salesMonthFilter: appState.salesMonthFilter,
+            salesSortKey: appState.salesSortKey,
+            salesSortAsc: appState.salesSortAsc,
+            concScenario: appState.concScenario,
+            debtBankFilter: appState.debtBankFilter,
+            debtTypeFilter: appState.debtTypeFilter,
+            openAccordions: appState.openAccordions
+          });
+        }
+      } catch (err) {
+        // Silencioso en navegador local sin shim
+      }
+    }
+
+    // Navegación por pestañas
+    function switchTab(tabId, skipSave) {
+      const tabs = [`ventas`, `conciliacion`, `pasivos`, `auditoria`];
+      if (!tabs.includes(tabId)) return;
+      appState.activeTab = tabId;
+
+      tabs.forEach(function(id) {
+        const btn = document.getElementById(`tab-btn-${id}`);
+        const panel = document.getElementById(`panel-${id}`);
+        const isActive = id === tabId;
+        if (btn) btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+        if (panel) {
+          if (isActive) {
+            panel.classList.add(`is-active`);
+          } else {
+            panel.classList.remove(`is-active`);
+          }
+        }
+      });
+
+      renderChartsForTab(tabId);
+      if (!skipSave) persistState();
+    }
+
+    function renderChartsForTab(tabId) {
+      if (typeof Chart === `undefined`) return;
+      if (tabId === `ventas`) {
+        renderSalesMonthlyChart();
+        renderSalesMixChart();
+        renderImportsChart();
+        renderExpensesTop5Chart();
+      } else if (tabId === `conciliacion`) {
+        renderWaterfallChart();
+        renderComp20252026Chart();
+        renderCompTaxBalanceChart();
+      } else if (tabId === `pasivos`) {
+        renderDebtBarsChart();
+        renderDebtBankChart();
+      } else if (tabId === `auditoria`) {
+        renderBalanceGapChart();
+      }
+    }
+
+    // Pestaña 1: Ventas y Compras
+    function setSalesChartMode(mode) {
+      appState.salesChartMode = mode === `line` ? `line` : `stacked`;
+      const btnStacked = document.getElementById(`btn-sales-stacked`);
+      const btnLine = document.getElementById(`btn-sales-line`);
+      if (btnStacked) btnStacked.classList.toggle(`is-active`, appState.salesChartMode === `stacked`);
+      if (btnLine) btnLine.classList.toggle(`is-active`, appState.salesChartMode === `line`);
+      if (appState.activeTab === `ventas`) renderSalesMonthlyChart();
+      persistState();
+    }
+
+    function onSalesMonthChange(val) {
+      appState.salesMonthFilter = val || `all`;
+      renderSalesTable();
+      if (appState.activeTab === `ventas`) renderSalesMonthlyChart();
+      persistState();
+    }
+
+    function sortSalesTable(key) {
+      if (appState.salesSortKey === key) {
+        appState.salesSortAsc = !appState.salesSortAsc;
+      } else {
+        appState.salesSortKey = key;
+        appState.salesSortAsc = key === `index`;
+      }
+      renderSalesTable();
+      persistState();
+    }
+
+    function renderSalesTable() {
+      const tbody = document.getElementById(`tbody-sales`);
+      if (!tbody) return;
+
+      const sorted = salesData.slice().sort(function(a, b) {
+        const av = a[appState.salesSortKey];
+        const bv = b[appState.salesSortKey];
+        if (av < bv) return appState.salesSortAsc ? -1 : 1;
+        if (av > bv) return appState.salesSortAsc ? 1 : -1;
+        return 0;
+      });
+
+      const keys = [`index`, `local15`, `imp15`, `tarifa0`, `total`, `ret`];
+      keys.forEach(function(k) {
+        const ind = document.getElementById(`sort-ind-${k}`);
+        if (ind) {
+          ind.textContent = appState.salesSortKey === k ? (appState.salesSortAsc ? `↑` : `↓`) : `↕`;
+        }
+      });
+
+      tbody.innerHTML = sorted.map(function(row) {
+        const isHighlighted = appState.salesMonthFilter === row.month;
+        const peakBadge = row.isPeak ? ` <span class="badge badge-positive">Pico</span>` : ``;
+        return `<tr class="${isHighlighted ? `is-highlight` : ``}">
+          <td><strong>${row.month}</strong>${peakBadge}</td>
+          <td class="num">${fmtUSD(row.local15)}</td>
+          <td class="num">${fmtUSD(row.imp15)}</td>
+          <td class="num">${fmtUSD(row.tarifa0)}</td>
+          <td class="num"><strong>${fmtUSD(row.total)}</strong></td>
+          <td class="num">${fmtUSD(row.ret)}</td>
+          <td class="num">${row.factor}</td>
+        </tr>`;
+      }).join(``);
+    }
+
+    function renderSalesMonthlyChart() {
+      const canvas = document.getElementById(`chart-sales-monthly`);
+      if (!canvas) return;
+      destroyChart(`chart-sales-monthly`);
+
+      const c1 = getToken(`--data-1`);
+      const c2 = getToken(`--data-2`);
+      const c3 = getToken(`--data-3`);
+      const c4 = getToken(`--data-4`);
+      const ctxMuted = getToken(`--data-context`);
+      const gridColor = getToken(`--outline-variant`);
+      const fontLabel = getToken(`--font-label`);
+      const highlight = appState.salesMonthFilter;
+      const labels = salesData.map(function(d) { return d.month; });
+
+      if (appState.salesChartMode === `stacked`) {
+        chartInstances[`chart-sales-monthly`] = new Chart(canvas, {
+          type: `bar`,
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: `Ventas 15% Prod. Locales`,
+                data: salesData.map(function(d) { return d.local15; }),
+                backgroundColor: salesData.map(function(d) {
+                  return highlight === `all` || highlight === d.month ? c1 : ctxMuted;
+                }),
+                borderRadius: 2
+              },
+              {
+                label: `Ventas 15% Prod. Importados`,
+                data: salesData.map(function(d) { return d.imp15; }),
+                backgroundColor: salesData.map(function(d) {
+                  return highlight === `all` || highlight === d.month ? c2 : ctxMuted;
+                }),
+                borderRadius: 2
+              },
+              {
+                label: `Ventas Tarifa 0%`,
+                data: salesData.map(function(d) { return d.tarifa0; }),
+                backgroundColor: salesData.map(function(d) {
+                  return highlight === `all` || highlight === d.month ? c4 : ctxMuted;
+                }),
+                borderRadius: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { stacked: true, grid: { display: false }, ticks: { font: { family: fontLabel, size: 11 } } },
+              y: {
+                stacked: true,
+                grid: { color: gridColor },
+                ticks: {
+                  font: { family: fontLabel, size: 11 },
+                  callback: function(v) { return `$` + (v / 1000).toFixed(0) + `k`; }
+                }
+              }
+            },
+            plugins: {
+              legend: { position: `bottom`, labels: { boxWidth: 12, font: { size: 11 } } },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) { return `${ctx.dataset.label}: ${fmtUSD(ctx.parsed.y)}`; }
+                }
+              }
+            }
+          }
+        });
+      } else {
+        chartInstances[`chart-sales-monthly`] = new Chart(canvas, {
+          type: `line`,
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: `Total Ventas Netas`,
+                data: salesData.map(function(d) { return d.total; }),
+                borderColor: c1,
+                backgroundColor: c1,
+                borderWidth: 2.5,
+                tension: 0.25,
+                yAxisID: `y`,
+                pointRadius: salesData.map(function(d) { return highlight === d.month ? 7 : 4; }),
+                pointBackgroundColor: salesData.map(function(d) { return highlight === d.month ? c4 : c1; })
+              },
+              {
+                label: `Retenciones en la Fuente`,
+                data: salesData.map(function(d) { return d.ret; }),
+                borderColor: c3,
+                backgroundColor: c3,
+                borderWidth: 2,
+                borderDash: [5, 4],
+                tension: 0.25,
+                yAxisID: `y1`,
+                pointRadius: salesData.map(function(d) { return highlight === d.month ? 6 : 3.5; })
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { family: fontLabel, size: 11 } } },
+              y: {
+                type: `linear`,
+                position: `left`,
+                grid: { color: gridColor },
+                ticks: {
+                  font: { family: fontLabel, size: 11 },
+                  callback: function(v) { return `$` + (v / 1000).toFixed(0) + `k`; }
+                }
+              },
+              y1: {
+                type: `linear`,
+                position: `right`,
+                grid: { drawOnChartArea: false },
+                ticks: {
+                  font: { family: fontLabel, size: 11 },
+                  callback: function(v) { return fmtUSD(v); }
+                }
+              }
+            },
+            plugins: {
+              legend: { position: `bottom`, labels: { boxWidth: 12, font: { size: 11 } } },
+              tooltip: {
+                callbacks: {
+                  label: function(ctx) { return `${ctx.dataset.label}: ${fmtUSD(ctx.parsed.y)}`; }
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function renderSalesMixChart() {
+      const canvas = document.getElementById(`chart-sales-mix`);
+      if (!canvas) return;
+      destroyChart(`chart-sales-mix`);
+
+      const c1 = getToken(`--data-1`);
+      const c2 = getToken(`--data-2`);
+      const c3 = getToken(`--data-3`);
+      const c4 = getToken(`--data-4`);
+
+      chartInstances[`chart-sales-mix`] = new Chart(canvas, {
+        type: `doughnut`,
+        data: {
+          labels: [
+            `Costo de Ventas (70.00%)`,
+            `Gastos Operacionales (14.02%)`,
+            `IR Causado ER 2026 (2.97%)`,
+            `Utilidad Líquida Neta (13.01%)`
+          ],
+          datasets: [{
+            data: [516924.95, 103537.23, 21959.71, 96042.32],
+            backgroundColor: [c1, c2, c4, c3],
+            borderWidth: 2,
+            borderColor: getToken(`--surface-container-low`)
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: `60%`,
+          plugins: {
+            legend: { position: `bottom`, labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  const pct = ((ctx.parsed / 738464.21) * 100).toFixed(2);
+                  return `${ctx.label}: ${fmtUSD(ctx.parsed)} (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderImportsChart() {
+      const canvas = document.getElementById(`chart-imports`);
+      if (!canvas) return;
+      destroyChart(`chart-imports`);
+
+      const c1 = getToken(`--data-1`);
+      const c4 = getToken(`--data-4`);
+      const gridColor = getToken(`--outline-variant`);
+      const fontLabel = getToken(`--font-label`);
+
+      chartInstances[`chart-imports`] = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: importsData.map(function(d) { return d.label; }),
+          datasets: [
+            {
+              label: `Base Imponible Aduana`,
+              data: importsData.map(function(d) { return d.base; }),
+              backgroundColor: c1,
+              borderRadius: 2
+            },
+            {
+              label: `IVA Pagado en Aduana (15%)`,
+              data: importsData.map(function(d) { return d.iva; }),
+              backgroundColor: c4,
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { font: { family: fontLabel, size: 10 }, maxRotation: 35 } },
+            y: {
+              stacked: true,
+              grid: { color: gridColor },
+              ticks: {
+                font: { family: fontLabel, size: 11 },
+                callback: function(v) { return `$` + (v / 1000).toFixed(0) + `k`; }
+              }
+            }
+          },
+          plugins: {
+            legend: { position: `bottom`, labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) { return `${ctx.dataset.label}: ${fmtUSD(ctx.parsed.y)}`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderExpensesTop5Chart() {
+      const canvas = document.getElementById(`chart-expenses-top5`);
+      if (!canvas) return;
+      destroyChart(`chart-expenses-top5`);
+
+      const c1 = getToken(`--data-1`);
+      const c2 = getToken(`--data-2`);
+      const c4 = getToken(`--data-4`);
+      const gridColor = getToken(`--outline-variant`);
+      const fontLabel = getToken(`--font-label`);
+
+      chartInstances[`chart-expenses-top5`] = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [
+            `Pagos por Servicios (15.38%)`,
+            `Gastos de Viaje (13.75%)`,
+            `Mantenimiento y Rep. (11.30%)`,
+            `Intereses Financieros (11.05%)`,
+            `Comisiones (10.90%)`
+          ],
+          datasets: [{
+            label: `Gasto ER 2026 (USD)`,
+            data: [15919.37, 14239.97, 11696.94, 11445.79, 11284.27],
+            backgroundColor: [c1, c4, c2, c2, c1],
+            borderRadius: 2
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              grid: { color: gridColor },
+              ticks: {
+                font: { family: fontLabel, size: 11 },
+                callback: function(v) { return `$` + (v / 1000).toFixed(0) + `k`; }
+              }
+            },
+            y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) { return `Monto: ${fmtUSD(ctx.parsed.x)}`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Pestaña 2: Conciliación Tributaria
+    function setConcScenario(scenario) {
+      const valid = [`both`, `impto`, `er`];
+      appState.concScenario = valid.includes(scenario) ? scenario : `both`;
+
+      [`both`, `impto`, `er`].forEach(function(s) {
+        const btn = document.getElementById(`btn-conc-${s}`);
+        if (btn) btn.classList.toggle(`is-active`, appState.concScenario === s);
+      });
+
+      const table = document.getElementById(`table-conc-2026`);
+      if (table) {
+        const showEr = appState.concScenario === `both` || appState.concScenario === `er`;
+        const showImpto = appState.concScenario === `both` || appState.concScenario === `impto`;
+        const showDiff = appState.concScenario === `both`;
+
+        table.querySelectorAll(`.col-er`).forEach(function(el) { el.classList.toggle(`col-hidden`, !showEr); });
+        table.querySelectorAll(`.col-impto`).forEach(function(el) { el.classList.toggle(`col-hidden`, !showImpto); });
+        table.querySelectorAll(`.col-diff`).forEach(function(el) { el.classList.toggle(`col-hidden`, !showDiff); });
+      }
+
+      const wfBadge = document.getElementById(`waterfall-badge`);
+      if (wfBadge) {
+        wfBadge.textContent = appState.concScenario === `er` ? `ER 2026 (Contable)` : `Impto. 2026 (Real)`;
+      }
+
+      if (appState.activeTab === `conciliacion`) renderWaterfallChart();
+      persistState();
+    }
+
+    function renderWaterfallChart() {
+      const canvas = document.getElementById(`chart-waterfall-2026`);
+      if (!canvas) return;
+      destroyChart(`chart-waterfall-2026`);
+
+      const c1 = getToken(`--data-1`);
+      const c2 = getToken(`--data-2`);
+      const c3 = getToken(`--data-3`);
+      const c4 = getToken(`--data-4`);
+      const gridColor = getToken(`--outline-variant`);
+      const fontLabel = getToken(`--font-label`);
+
+      const isEr = appState.concScenario === `er`;
+      const labels = isEr
+        ? [`Utilidad Contable`, `(-) Exon. 3ra Edad`, `Base Imponible`, `IR Causado (30%)`, `(-) Retenciones`, `(-) Créd. Trib. 2024`, `Saldo a Pagar`]
+        : [`Utilidad Contable`, `(-) Exon. 3ra Edad`, `Base Imponible`, `IR Causado (35%)`, `(-) Gastos Pers.`, `(-) Retenciones`, `(-) Créd. Trib. 2024`, `Saldo a Pagar`];
+
+      const ranges = isEr
+        ? [
+            [0, 118002.03],
+            [105794.03, 118002.03],
+            [0, 105794.03],
+            [0, 21959.71],
+            [9490.32, 21959.71],
+            [8009.36, 9490.32],
+            [0, 8009.36]
+          ]
+        : [
+            [0, 118002.03],
+            [105794.03, 118002.03],
+            [0, 105794.03],
+            [0, 23115.26],
+            [22079.79, 23115.26],
+            [9610.40, 22079.79],
+            [8129.45, 9610.40],
+            [0, 8129.45]
+          ];
+
+      const colors = isEr
+        ? [c1, c3, c2, c4, c3, c3, c4]
+        : [c1, c3, c2, c4, c3, c3, c3, c4];
+
+      const amounts = isEr
+        ? [118002.03, -12208.00, 105794.03, 21959.71, -12469.39, -1480.95, 8009.36]
+        : [118002.03, -12208.00, 105794.03, 23115.26, -1035.47, -12469.39, -1480.95, 8129.45];
+
+      chartInstances[`chart-waterfall-2026`] = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [{
+            label: `Cascada Fiscal (USD)`,
+            data: ranges,
+            backgroundColor: colors,
+            borderRadius: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { family: fontLabel, size: 10 }, maxRotation: 30 } },
+            y: {
+              grid: { color: gridColor },
+              ticks: {
+                font: { family: fontLabel, size: 11 },
+                callback: function(v) { return `$` + (v / 1000).toFixed(0) + `k`; }
+              }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return `Importe: ${fmtUSD(amounts[ctx.dataIndex], true)}`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderComp20252026Chart() {
+      const canvas = document.getElementById(`chart-comp-2025-2026`);
+      if (!canvas) return;
+      destroyChart(`chart-comp-2025-2026`);
+
+      const c1 = getToken(`--data-1`);
+      const cCtx = getToken(`--data-context`);
+      const gridColor = getToken(`--outline-variant`);
+      const fontLabel = getToken(`--font-label`);
+
+      chartInstances[`chart-comp-2025-2026`] = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [`Resultado Contable`, `Base Imponible`, `IR Causado (Real)`, `Utilidad Líquida`],
+          datasets: [
+            {
+              label: `Cierre 2025`,
+              data: [89678.76, 77497.43, 13572.53, 77217.86],
+              backgroundColor: cCtx,
+              borderRadius: 2
+            },
+            {
+              label: `Corte Ene–Oct 2026`,
+              data: [118002.03, 105794.03, 23115.26, 96042.32],
+              backgroundColor: c1,
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+            y: {
+              grid: { color: gridColor },
+              ticks: {
+                font: { family: fontLabel, size: 11 },
+                callback: function(v) { return `$` + (v / 1000).toFixed(0) + `k`; }
+              }
+            }
+          },
+          plugins: {
+            legend: { position: `bottom`, labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) { return `${ctx.dataset.label}: ${fmtUSD(ctx.parsed.y)}`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderCompTaxBalanceChart() {
+      const canvas = document.getElementById(`chart-comp-tax-balance`);
+      if (!canvas) return;
+      destroyChart(`chart-comp-tax-balance`);
+
+      const c2 = getToken(`--data-2`);
+      const cCtx = getToken(`--data-context`);
+      const gridColor = getToken(`--outline-variant`);
+      const fontLabel = getToken(`--font-label`);
+
+      chartInstances[`chart-comp-tax-balance`] = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [`IR tras Rebaja`, `Retenciones Fuente`, `Créd. Trib. Ant.`, `Saldo Pagar/(Favor)`],
+          datasets: [
+            {
+              label: `Cierre 2025`,
+              data: [12460.90, 9841.47, 4100.38, -1480.95],
+              backgroundColor: cCtx,
+              borderRadius: 2
+            },
+            {
+              label: `Corte Ene–Oct 2026`,
+              data: [22079.79, 12469.39, 1480.95, 8129.45],
+              backgroundColor: c2,
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+            y: {
+              grid: { color: gridColor },
+              ticks: {
+                font: { family: fontLabel, size: 11 },
+                callback: function(v) { return fmtUSD(v); }
+              }
+            }
+          },
+          plugins: {
+            legend: { position: `bottom`, labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) { return `${ctx.dataset.label}: ${fmtUSD(ctx.parsed.y)}`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Pestaña 3: Endeudamiento y Pasivos
+    function getFilteredDebt() {
+      return debtData.filter(function(item) {
+        const matchBank = appState.debtBankFilter === `all` || item.bank === appState.debtBankFilter;
+        const matchType = appState.debtTypeFilter === `all` || item.type === appState.debtTypeFilter;
+        return matchBank && matchType;
+      });
+    }
+
+    function applyDebtFilters() {
+      const bankEl = document.getElementById(`debt-bank-filter`);
+      const typeEl = document.getElementById(`debt-type-filter`);
+      if (bankEl) appState.debtBankFilter = bankEl.value;
+      if (typeEl) appState.debtTypeFilter = typeEl.value;
+
+      renderDebtTable();
+      if (appState.activeTab === `pasivos`) {
+        renderDebtBarsChart();
+        renderDebtBankChart();
+      }
+      persistState();
+    }
+
+    function renderDebtTable() {
+      const tbody = document.getElementById(`tbody-debt`);
+      const tfoot = document.getElementById(`tfoot-debt`);
+      const badge = document.getElementById(`debt-filter-badge`);
+      if (!tbody || !tfoot) return;
+
+      const filtered = getFilteredDebt();
+      const totalFiltered = filtered.reduce(function(acc, r) { return acc + r.balance; }, 0);
+      const pctFiltered = (totalFiltered / 126823.41) * 100;
+
+      if (badge) {
+        badge.textContent = `Mostrando ${filtered.length} de 8 · ${fmtUSD(totalFiltered)}`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5">No existen obligaciones para la combinación de filtros seleccionada. Seleccione "Todas las instituciones" o "Todos los tipos".</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(function(r) {
+          const isWarn = r.pct >= 20;
+          return `<tr>
+            <td><strong>${r.bank}</strong> &mdash; ${r.op}</td>
+            <td><span class="badge badge-navy">${r.type}</span></td>
+            <td class="num"><strong>${fmtUSD(r.balance)}</strong></td>
+            <td>
+              <div class="bar-cell">
+                <span class="mono-num">${r.pct.toFixed(2)}%</span>
+                <div class="bar-track">
+                  <div class="bar-fill ${isWarn ? `is-warning` : ``}" style="width: ${Math.min(100, r.pct)}%;"></div>
+                </div>
+              </div>
+            </td>
+            <td>${r.note}</td>
+          </tr>`;
+        }).join(``);
+      }
+
+      tfoot.innerHTML = `<tr>
+        <td colspan="2">SUBTOTAL FILTRADO (${filtered.length} obligaciones)</td>
+        <td class="num">${fmtUSD(totalFiltered)}</td>
+        <td class="num">${pctFiltered.toFixed(2)}% del total</td>
+        <td>Costo financiero total registrado en ER 2026: $11,445.79</td>
+      </tr>`;
+    }
+
+    function renderDebtBarsChart() {
+      const canvas = document.getElementById(`chart-debt-bars`);
+      if (!canvas) return;
+      destroyChart(`chart-debt-bars`);
+
+      const c1 = getToken(`--data-1`);
+      const c2 = getToken(`--data-2`);
+      const c4 = getToken(`--data-4`);
+      const gridColor = getToken(`--outline-variant`);
+      const fontLabel = getToken(`--font-label`);
+
+      const filtered = getFilteredDebt();
+      const bankColors = {
+        'Banco Pichincha': c1,
+        'Banco Bolivariano': c2,
+        'Coop. Policía Nacional': c4
+      };
+
+      chartInstances[`chart-debt-bars`] = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: filtered.map(function(d) { return `${d.bank} · ${d.op}`; }),
+          datasets: [{
+            label: `Saldo ESF 2026 (USD)`,
+            data: filtered.map(function(d) { return d.balance; }),
+            backgroundColor: filtered.map(function(d) { return bankColors[d.bank] || c1; }),
+            borderRadius: 2
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              grid: { color: gridColor },
+              ticks: {
+                font: { family: fontLabel, size: 11 },
+                callback: function(v) { return `$` + (v / 1000).toFixed(0) + `k`; }
+              }
+            },
+            y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  const row = filtered[ctx.dataIndex];
+                  return `${fmtUSD(ctx.parsed.x)} (${row ? row.pct.toFixed(2) : `0`}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderDebtBankChart() {
+      const canvas = document.getElementById(`chart-debt-bank`);
+      if (!canvas) return;
+      destroyChart(`chart-debt-bank`);
+
+      const c1 = getToken(`--data-1`);
+      const c2 = getToken(`--data-2`);
+      const c4 = getToken(`--data-4`);
+      const filtered = getFilteredDebt();
+
+      const totals = { 'Banco Pichincha': 0, 'Banco Bolivariano': 0, 'Coop. Policía Nacional': 0 };
+      filtered.forEach(function(d) {
+        if (totals[d.bank] !== undefined) totals[d.bank] += d.balance;
+      });
+
+      const labels = Object.keys(totals).filter(function(k) { return totals[k] > 0; });
+      const values = labels.map(function(k) { return totals[k]; });
+      const sum = values.reduce(function(a, b) { return a + b; }, 0) || 1;
+      const colorMap = { 'Banco Pichincha': c1, 'Banco Bolivariano': c2, 'Coop. Policía Nacional': c4 };
+
+      chartInstances[`chart-debt-bank`] = new Chart(canvas, {
+        type: `doughnut`,
+        data: {
+          labels: labels.map(function(k) {
+            return `${k} (${((totals[k] / sum) * 100).toFixed(2)}%)`;
+          }),
+          datasets: [{
+            data: values,
+            backgroundColor: labels.map(function(k) { return colorMap[k]; }),
+            borderWidth: 2,
+            borderColor: getToken(`--surface-container-low`)
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: `60%`,
+          plugins: {
+            legend: { position: `bottom`, labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) { return `${ctx.label}: ${fmtUSD(ctx.parsed)}`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Pestaña 4: Alertas de Auditoría & Balance
+    function renderBalanceGapChart() {
+      const canvas = document.getElementById(`chart-balance-gap`);
+      if (!canvas) return;
+      destroyChart(`chart-balance-gap`);
+
+      const c1 = getToken(`--data-1`);
+      const c2 = getToken(`--data-2`);
+      const c4 = getToken(`--data-4`);
+      const gridColor = getToken(`--outline-variant`);
+      const fontLabel = getToken(`--font-label`);
+
+      chartInstances[`chart-balance-gap`] = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [
+            `Activos Fijos Netos`,
+            `Inventario Final`,
+            `Total Activo vs. Pasivo+Pat.`
+          ],
+          datasets: [
+            {
+              label: `Registrado en ESF 2026`,
+              data: [17552.66, 0.00, 17552.66],
+              backgroundColor: c4,
+              borderRadius: 2
+            },
+            {
+              label: `Auxiliar / Contrapartida Real`,
+              data: [32182.94, 106160.23, 222865.73],
+              backgroundColor: c1,
+              borderRadius: 2
+            },
+            {
+              label: `Brecha No Conciliada`,
+              data: [14630.28, 106160.23, 205313.07],
+              backgroundColor: c2,
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+            y: {
+              grid: { color: gridColor },
+              ticks: {
+                font: { family: fontLabel, size: 11 },
+                callback: function(v) { return `$` + (v / 1000).toFixed(0) + `k`; }
+              }
+            }
+          },
+          plugins: {
+            legend: { position: `bottom`, labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) { return `${ctx.dataset.label}: ${fmtUSD(ctx.parsed.y)}`; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function toggleAccordion(accId) {
+      const item = document.getElementById(accId);
+      if (!item) return;
+      const isOpen = item.classList.toggle(`is-open`);
+      const btn = item.querySelector(`.accordion-trigger`);
+      if (btn) btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+
+      const openIds = [];
+      document.querySelectorAll(`.accordion-item.is-open`).forEach(function(el) {
+        if (el.id) openIds.push(el.id);
+      });
+      appState.openAccordions = openIds;
+      persistState();
+    }
+
+    function toggleAllAccordions(expand) {
+      const openIds = [];
+      document.querySelectorAll(`.accordion-item`).forEach(function(item) {
+        if (expand) {
+          item.classList.add(`is-open`);
+          if (item.id) openIds.push(item.id);
+        } else {
+          item.classList.remove(`is-open`);
+        }
+        const btn = item.querySelector(`.accordion-trigger`);
+        if (btn) btn.setAttribute(`aria-expanded`, expand ? `true` : `false`);
+      });
+      appState.openAccordions = openIds;
+      persistState();
+    }
+
+    function applyRestoredState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.salesChartMode === `string`) appState.salesChartMode = saved.salesChartMode;
+      if (typeof saved.salesMonthFilter === `string`) appState.salesMonthFilter = saved.salesMonthFilter;
+      if (typeof saved.salesSortKey === `string`) appState.salesSortKey = saved.salesSortKey;
+      if (typeof saved.salesSortAsc === `boolean`) appState.salesSortAsc = saved.salesSortAsc;
+      if (typeof saved.concScenario === `string`) appState.concScenario = saved.concScenario;
+      if (typeof saved.debtBankFilter === `string`) appState.debtBankFilter = saved.debtBankFilter;
+      if (typeof saved.debtTypeFilter === `string`) appState.debtTypeFilter = saved.debtTypeFilter;
+      if (Array.isArray(saved.openAccordions)) appState.openAccordions = saved.openAccordions;
+      if (typeof saved.activeTab === `string`) appState.activeTab = saved.activeTab;
+
+      const monthSelect = document.getElementById(`sales-month-filter`);
+      if (monthSelect) monthSelect.value = appState.salesMonthFilter;
+
+      const bankSelect = document.getElementById(`debt-bank-filter`);
+      if (bankSelect) bankSelect.value = appState.debtBankFilter;
+
+      const typeSelect = document.getElementById(`debt-type-filter`);
+      if (typeSelect) typeSelect.value = appState.debtTypeFilter;
+
+      const btnStacked = document.getElementById(`btn-sales-stacked`);
+      const btnLine = document.getElementById(`btn-sales-line`);
+      if (btnStacked) btnStacked.classList.toggle(`is-active`, appState.salesChartMode === `stacked`);
+      if (btnLine) btnLine.classList.toggle(`is-active`, appState.salesChartMode === `line`);
+
+      document.querySelectorAll(`.accordion-item`).forEach(function(item) {
+        const open = appState.openAccordions.includes(item.id);
+        item.classList.toggle(`is-open`, open);
+        const btn = item.querySelector(`.accordion-trigger`);
+        if (btn) btn.setAttribute(`aria-expanded`, open ? `true` : `false`);
+      });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, async function() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          applyRestoredState(saved);
+        }
+      } catch (err) {
+        // Fallback seguro sin estado previo
+      }
+
+      renderSalesTable();
+      renderDebtTable();
+      setConcScenario(appState.concScenario);
+      switchTab(appState.activeTab, true);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Silencioso en navegador local
+      }
+    });
+  </script>
+</body>
+</html>
